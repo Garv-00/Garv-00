@@ -9,6 +9,9 @@ on:
   push:
     branches:
       - main
+    paths:
+      - "scripts/snake.py"
+      - ".github/workflows/snake.yml"
 
 permissions:
   contents: write
@@ -19,13 +22,18 @@ jobs:
     timeout-minutes: 10
 
     steps:
-      - name: Generate Contribution Snake
-        uses: Platane/snk/svg-only@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          github_user_name: Garv-00
-          outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%2332B8AC&color_dots=%23ebedf0,%23b5e8df,%2379d4c7,%2332B8AC,%23147D73
-            dist/github-contribution-grid-snake-dark.svg?color_snake=%235AF5DA&color_dots=%23161b22,%23143B42,%2322766E,%2336A99B,%235AF5DA
+          python-version: "3.12"
+
+      - name: Generate NEXUS Growing Snake
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/snake.py
 
       - name: Publish Contribution Snake
         uses: crazy-max/ghaction-github-pages@v4
