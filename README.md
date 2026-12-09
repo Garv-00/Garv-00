@@ -24,8 +24,6 @@
 
 </div>
 
-
-
 <div align="center">
 
 <img width="49%" src="assets/stats.svg" alt="GitHub statistics" />
@@ -33,7 +31,11 @@
 
 <img width="100%" src="assets/activity.svg" alt="Weekly contribution activity" />
 
-<img width="100%" src="https://raw.githubusercontent.com/Garv-00/Garv-00/output/github-contribution-grid-snake-dark.svg" alt="Animated contribution matrix" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Garv-00/Garv-00/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Garv-00/Garv-00/output/github-contribution-grid-snake.svg" />
+  <img width="100%" alt="Contribution Snake Animation" src="https://raw.githubusercontent.com/Garv-00/Garv-00/output/github-contribution-grid-snake-dark.svg" />
+</picture>
 
 `NEXUS // END OF TRANSMISSION`
 

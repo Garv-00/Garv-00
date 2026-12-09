@@ -1,23 +1,34 @@
-name: Generate Contribution Matrix
+name: Generate Contribution Snake
+
 on:
   schedule:
     - cron: "0 */12 * * *"
+
   workflow_dispatch:
+
   push:
-    branches: [main]
+    branches:
+      - main
+
 permissions:
   contents: write
+
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+
     steps:
-      - uses: Platane/snk/svg-only@v3
+      - name: Generate Contribution Snake
+        uses: Platane/snk/svg-only@v3
         with:
           github_user_name: Garv-00
           outputs: |
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#5af5da&color_dots=#101e2b,#16434a,#22766e,#36a99b,#5af5da
-      - uses: crazy-max/ghaction-github-pages@v4
+            dist/github-contribution-grid-snake.svg?color_snake=%2332B8AC&color_dots=%23ebedf0,%23b5e8df,%2379d4c7,%2332B8AC,%23147D73
+            dist/github-contribution-grid-snake-dark.svg?color_snake=%235AF5DA&color_dots=%23161b22,%23143B42,%2322766E,%2336A99B,%235AF5DA
+
+      - name: Publish Contribution Snake
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
