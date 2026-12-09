@@ -1,0 +1,30 @@
+name: Update NEXUS telemetry
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/telemetry.py, .github/workflows/telemetry.yml]
+  schedule:
+    - cron: '23 2 * * *'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Generate telemetry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_ACTOR_NAME: ${{ github.repository_owner }}
+        run: python3 scripts/telemetry.py
+      - name: Publish telemetry
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/telemetry.svg
+          git diff --cached --quiet || git commit -m 'Update NEXUS telemetry'
+          git pull --rebase origin main
+          git push origin main
