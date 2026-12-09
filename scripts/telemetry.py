@@ -39,4 +39,8 @@ def fetch():
     if result.get('errors'):raise RuntimeError(result['errors'])
     return result['data']['user']
 
-if __name__=='__main__':render(fetch())
+if __name__=='__main__':
+    data = fetch()
+    if not data or not data.get('contributionsCollection', {}).get('contributionCalendar', {}).get('weeks'):
+        raise RuntimeError('No contribution calendar returned; preserving existing SVGs')
+    render(data)

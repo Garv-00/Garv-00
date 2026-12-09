@@ -95,8 +95,7 @@ def simulate(grid):
     food = {p for p, n in grid.items() if n > 0}
     body = list(reversed(route[-INITIAL_LENGTH:]))
     frames = [body[:]]
-    eaten = {p: 0 for p in body if p in food}
-    food.difference_update(eaten)
+    eaten = {}
     for i, p in enumerate(route):
         grow = p in food and len(body) < len(route) - 1
         body = [p] + (body if grow else body[:-1])
@@ -118,40 +117,31 @@ def generate_svg(filename, grid, frames, eaten, loop, dark=True):
     snake_color = "#5AF5DA" if dark else "#147D73"
     width = COLS * CELL + 16
     height = ROWS * CELL + 40
-    duration = max(1, len(frames)-1) * STEP_DURATION
-    max_length = max(map(len, frames))
-    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}">', '<style>']
-    for p, frame in eaten.items():
-        x,y = p
-        t = frame / max(1,len(frames)-1) * 100
-        svg.append(f'@keyframes eat{x}_{y} {{0%,{max(0,t-.001):.5f}% {{fill:var(--original)}} {t:.5f}%,100% {{fill:{colors[0]}}}}}')
-    for segment in range(max_length):
-        svg.append(f'@keyframes segment{segment} {{')
-        for i, body in enumerate(frames):
-            x,y = body[min(segment,len(body)-1)]
-            visible = int(segment < len(body))
-            svg.append(f'{i/max(1,len(frames)-1)*100:.5f}% {{transform:translate({x*CELL+8}px,{y*CELL+8}px);opacity:{visible};}}')
-        svg.append('}')
+    duration = (len(frames)-1) * STEP_DURATION
     loop_duration = (len(loop)-1) * STEP_DURATION
-    for segment in range(max_length):
-        svg.append(f'@keyframes roam{segment} {{')
-        for i, body in enumerate(loop):
-            x,y = body[segment]
-            svg.append(f'{i/(len(loop)-1)*100:.5f}% {{transform:translate({x*CELL+8}px,{y*CELL+8}px);opacity:1;}}')
-        svg.append('}')
-    svg.append('</style>')
+    max_length = len(loop[0])
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">']
     for x in range(COLS):
         for y in range(ROWS):
             count = grid.get((x,y),0)
             level = 0 if count == 0 else 1 if count <= 2 else 2 if count <= 5 else 3 if count <= 9 else 4
             color = colors[level]
-            animation = f'--original:{color};animation:eat{x}_{y} {duration}s steps(1,end) forwards;' if (x,y) in eaten else ''
-            svg.append(f'<rect x="{x*CELL+8}" y="{y*CELL+8}" width="{DOT}" height="{DOT}" rx="3" fill="{color}" style="{animation}"/>')
+            svg.append(f'<rect x="{x*CELL+8}" y="{y*CELL+8}" width="{DOT}" height="{DOT}" rx="3" fill="{color}">')
+            if (x,y) in eaten:
+                svg.append(f'<set attributeName="fill" to="{colors[0]}" begin="{eaten[x,y]*STEP_DURATION:.4f}s" fill="freeze"/>')
+            svg.append('</rect>')
     for segment in reversed(range(max_length)):
         size = max(MIN_TAIL_SIZE, HEAD_SIZE-segment*TAPER_RATE)
         offset = (DOT-size)/2
         opacity = max(.55,1-segment*.018)
-        svg.append(f'<g style="opacity:0;animation:segment{segment} {duration}s linear forwards,roam{segment} {loop_duration}s linear {duration}s infinite;"><rect x="{offset:.2f}" y="{offset:.2f}" width="{size:.2f}" height="{size:.2f}" rx="{size*.3:.2f}" fill="{snake_color}" fill-opacity="{opacity:.3f}"/></g>')
+        def positions(sequence):
+            return ';'.join(f'{x*CELL+8} {y*CELL+8}' for x,y in (body[min(segment,len(body)-1)] for body in sequence))
+        visible = ';'.join(str(int(segment < len(body))) for body in frames)
+        svg.append(f'<g opacity="{int(segment < len(frames[0]))}">')
+        svg.append(f'<animateTransform attributeName="transform" type="translate" values="{positions(frames)}" dur="{duration:.4f}s" calcMode="linear" fill="freeze"/>')
+        svg.append(f'<animateTransform attributeName="transform" type="translate" values="{positions(loop)}" begin="{duration:.4f}s" dur="{loop_duration:.4f}s" calcMode="linear" repeatCount="indefinite"/>')
+        svg.append(f'<animate attributeName="opacity" values="{visible}" dur="{duration:.4f}s" calcMode="discrete" fill="freeze"/>')
+        svg.append(f'<rect x="{offset:.2f}" y="{offset:.2f}" width="{size:.2f}" height="{size:.2f}" rx="{size*.3:.2f}" fill="{snake_color}" fill-opacity="{opacity:.3f}"/></g>')
     for i in range(4):
         w = (width-16)/4
         svg.append(f'<rect x="{8+i*w}" y="{ROWS*CELL+22}" width="{w}" height="8" fill="{colors[i+1]}"/>')

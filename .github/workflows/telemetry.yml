@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['scripts/telemetry.py', '.github/workflows/telemetry.yml', 'README.md']
+    paths: ['scripts/telemetry.py', '.github/workflows/telemetry.yml', 'assets/activity.svg', 'assets/stats.svg']
   schedule:
     - cron: '23 2 * * *'
 permissions:
@@ -20,7 +20,7 @@ jobs:
           ref: main
       - name: Generate telemetry
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.NEXUS_TOKEN || github.token }}
         run: python3 scripts/telemetry.py
       - name: Publish telemetry
         run: |
