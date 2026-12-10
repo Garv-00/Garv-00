@@ -31,7 +31,7 @@
 
 <img width="100%" src="assets/activity.svg" alt="Weekly contribution activity" />
 
-<img width="100%" src="https://raw.githubusercontent.com/Garv-00/Garv/output/github-contribution-grid-snake-dark.svg" alt="Contribution Snake Animation" />
+<img width="100%" src="https://raw.githubusercontent.com/Garv-00/Garv-00/output/github-contribution-grid-snake-dark.svg" alt="Contribution Snake Animation" />
 
 `NEXUS // END OF TRANSMISSION`
 
