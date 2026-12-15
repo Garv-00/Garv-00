@@ -49,7 +49,7 @@ def fetch_grid():
         raise RuntimeError(data["errors"])
     weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     return {(x, day["weekday"]): day["contributionCount"]
-            for x, week in enumerate(weeks[-53:]) for day in week["contributionDays"]}
+            for x, week in enumerate(weeks[-COLS:]) for day in week["contributionDays"]}
 
 
 def cycle_route():

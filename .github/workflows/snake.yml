@@ -1,22 +1,28 @@
-name: Generate Contribution Snake
+name: Refresh NEXUS profile
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 */12 * * *'
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
-    paths: ['scripts/snake.py', '.github/workflows/snake.yml']
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/snake.yml'
 permissions:
   contents: write
 concurrency:
-  group: nexus-snake
+  group: nexus-output
   cancel-in-progress: false
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate snake
+      - name: Generate statistics and contribution chart
+        env:
+          GH_TOKEN: ${{ secrets.NEXUS_TOKEN || github.token }}
+        run: python3 scripts/telemetry.py
+      - name: Generate contribution dots and snake
         env:
           GH_TOKEN: ${{ secrets.NEXUS_TOKEN || github.token }}
         run: python3 scripts/snake.py
@@ -24,5 +30,6 @@ jobs:
         with:
           target_branch: output
           build_dir: dist
+          keep_files: true
         env:
           GITHUB_TOKEN: ${{ github.token }}

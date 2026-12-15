@@ -2,7 +2,7 @@ import os, json, urllib.request, datetime as dt
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-OUT = Path('assets')
+OUT = Path('dist')
 BG, FG, MUTED, LINE = '#070d15', '#5af5da', '#a8bac8', '#23434a'
 
 def start(w,h):

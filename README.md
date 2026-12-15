@@ -17,19 +17,19 @@
 <div align="center">
 
 <a href="https://quietaudit.vercel.app"><img width="49%" src="assets/module-1.svg" alt="QuietAudit — AI invoice assurance & pre-audit" /></a>
-<a href="https://cinescore-mu.vercel.app"><img width="49%" src="assets/module-2.svg" alt="CineScore — Movie recommendation & ranking" /></a>
+<a href="https://agentic-rag-gilt.vercel.app"><img width="49%" src="assets/module-2.svg" alt="Agentic RAG — Retrieval & agent orchestration" /></a>
 
-<a href="https://github.com/Garv-00/MY_GPT2"><img width="49%" src="assets/module-3.svg" alt="GPT-2 124M — Language model from scratch" /></a>
-<a href="https://agentic-rag-gilt.vercel.app"><img width="49%" src="assets/module-4.svg" alt="Agentic RAG — Retrieval & agent orchestration" /></a>
+<a href="https://cinescore-mu.vercel.app"><img width="49%" src="assets/module-3.svg" alt="CineScore — Movie recommendation & ranking" /></a>
+<a href="https://github.com/Garv-00/MY_GPT2"><img width="49%" src="assets/module-4.svg" alt="GPT-2 124M — Language model from scratch" /></a>
 
 </div>
 
 <div align="center">
 
-<img width="49%" src="assets/stats.svg" alt="GitHub statistics" />
+<img width="49%" src="https://raw.githubusercontent.com/Garv-00/Garv-00/output/stats.svg" alt="GitHub statistics" />
 <img width="49%" src="https://streak-stats.demolab.com?user=Garv-00&amp;hide_border=true&amp;background=070d15&amp;ring=5af5da&amp;fire=5af5da&amp;currStreakLabel=5af5da&amp;sideLabels=b5cbd2&amp;dates=8aa6b2&amp;currStreakNum=5af5da&amp;sideNums=5af5da" alt="Contribution streak" />
 
-<img width="100%" src="assets/activity.svg" alt="Weekly contribution activity" />
+<img width="100%" src="https://raw.githubusercontent.com/Garv-00/Garv-00/output/activity.svg" alt="Weekly contribution activity" />
 
 <img width="100%" src="https://raw.githubusercontent.com/Garv-00/Garv-00/output/github-contribution-grid-snake-dark.svg" alt="Contribution Snake Animation" />
 
