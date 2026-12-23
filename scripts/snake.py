@@ -154,4 +154,4 @@ if __name__ == '__main__':
     grid = fetch_grid()
     frames, eaten, loop = simulate(grid)
     generate_svg('dist/github-contribution-grid-snake-dark.svg',grid,frames,eaten,loop,True)
-    generate_svg('dist/github-contribution-grid-snake.svg',grid,frames,eaten,loop,False)
+    generate_svg('dist/github-contribution-grid-snake.svg',grid,frames,eaten,loop,False) # ''''''''
